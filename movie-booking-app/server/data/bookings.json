@@ -1,0 +1,55 @@
+[
+  {
+    "_id": "64g000000000000000000010",
+    "user": "64e000000000000000000002",
+    "movie": "64a000000000000000000004",
+    "show": "64d0000000000000000000059",
+    "selectedSeats": [
+      "C4",
+      "D2",
+      "D6"
+    ],
+    "totalAmount": 567,
+    "bookingStatus": "confirmed",
+    "paymentStatus": "paid",
+    "bookingReference": "MOV960412",
+    "createdAt": "2026-09-02T15:56:43.757Z",
+    "razorpayOrderId": "order_MOV960412",
+    "razorpayPaymentId": "pay_mock_1788364605474"
+  },
+  {
+    "_id": "64g000000000000000000011",
+    "user": "64e000000000000000000002",
+    "movie": "64a000000000000000000001",
+    "show": "64d00000000000000000001",
+    "selectedSeats": [
+      "A1",
+      "A2"
+    ],
+    "totalAmount": 378,
+    "bookingStatus": "confirmed",
+    "paymentStatus": "paid",
+    "bookingReference": "MOV856366",
+    "createdAt": "2026-09-02T16:31:35.802Z",
+    "razorpayOrderId": "order_MOV856366",
+    "razorpayPaymentId": "pay_mock_test123"
+  },
+  {
+    "_id": "64g000000000000000000012",
+    "user": "64e000000000000000000002",
+    "movie": "64a00000000000000000000a",
+    "show": "64d00000000000000000168",
+    "selectedSeats": [
+      "B5",
+      "B3",
+      "C5"
+    ],
+    "totalAmount": 693,
+    "bookingStatus": "confirmed",
+    "paymentStatus": "paid",
+    "bookingReference": "MOV400892",
+    "createdAt": "2026-09-02T16:32:43.710Z",
+    "razorpayOrderId": "order_MOV400892",
+    "razorpayPaymentId": "pay_mock_1788366765563"
+  }
+]
