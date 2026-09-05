@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 
 const AdminDashboard = () => {
   const { user } = useContext(AuthContext);
@@ -40,10 +41,10 @@ const AdminDashboard = () => {
     try {
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
       const [moviesRes, showsRes, bookingsRes, theatresRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/movies'),
-        axios.get('http://localhost:5000/api/shows/all', config).catch(() => ({ data: [] })),
-        axios.get('http://localhost:5000/api/bookings/admin/all', config).catch(() => ({ data: [] })),
-        axios.get('http://localhost:5000/api/shows/theatres/all', config).catch(() => ({ data: [] }))
+        axios.get(`${API_BASE_URL}/api/movies`),
+        axios.get(`${API_BASE_URL}/api/shows/all`, config).catch(() => ({ data: [] })),
+        axios.get(`${API_BASE_URL}/api/bookings/admin/all`, config).catch(() => ({ data: [] })),
+        axios.get(`${API_BASE_URL}/api/shows/theatres/all`, config).catch(() => ({ data: [] }))
       ]);
 
       setMovies(moviesRes.data);
@@ -79,7 +80,7 @@ const AdminDashboard = () => {
         duration: Number(newMovie.duration),
         rating: Number(newMovie.rating),
       };
-      await axios.post('http://localhost:5000/api/movies', payload, {
+      await axios.post(`${API_BASE_URL}/api/movies`, payload, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setShowMovieModal(false);
@@ -92,7 +93,7 @@ const AdminDashboard = () => {
   const handleDeleteMovie = async (id) => {
     if (!window.confirm('Are you sure you want to delete this movie?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/movies/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/movies/${id}`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       fetchAdminData();
@@ -110,7 +111,7 @@ const AdminDashboard = () => {
   const handleAddShow = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/shows', newShow, {
+      await axios.post(`${API_BASE_URL}/api/shows`, newShow, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setShowShowModal(false);

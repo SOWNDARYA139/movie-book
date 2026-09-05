@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import TrailerModal from '../components/TrailerModal';
+import { API_BASE_URL } from '../config/api';
 
 const FALLBACK_POSTER = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=600';
 const FALLBACK_BANNER = 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1920';
@@ -37,7 +38,7 @@ const MovieDetails = () => {
   useEffect(() => {
     const fetchMovie = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/movies/${movieId}`);
+        const { data } = await axios.get(`${API_BASE_URL}/api/movies/${movieId}`);
         setMovie(data);
       } catch (err) {
         setError('Failed to fetch movie details.');
@@ -51,7 +52,7 @@ const MovieDetails = () => {
     const fetchShows = async () => {
       setShowsLoading(true);
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/shows/movie/${movieId}?date=${selectedDate}`);
+        const { data } = await axios.get(`${API_BASE_URL}/api/shows/movie/${movieId}?date=${selectedDate}`);
         setTheatreShows(data);
       } catch (err) {
         setTheatreShows([]);

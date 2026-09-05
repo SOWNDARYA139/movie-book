@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 
 const SeatSelection = () => {
   const { showId } = useParams();
@@ -21,7 +22,7 @@ const SeatSelection = () => {
     }
     const fetchSeats = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/shows/${showId}/seats`);
+        const { data } = await axios.get(`${API_BASE_URL}/api/shows/${showId}/seats`);
         setData(data);
       } catch (err) {
         setError('Failed to load seat layout.');
@@ -45,7 +46,7 @@ const SeatSelection = () => {
     setReserving(true);
     try {
       const response = await axios.post(
-        'http://localhost:5000/api/bookings/reserve',
+        `${API_BASE_URL}/api/bookings/reserve`,
         { showId, seats: selectedSeats },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );

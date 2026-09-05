@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import TrailerModal from '../components/TrailerModal';
+import { API_BASE_URL } from '../config/api';
 
 const FALLBACK_POSTER = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=600';
 const FALLBACK_BANNER = 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1920';
@@ -109,7 +110,7 @@ const Home = () => {
   useEffect(() => {
     const fetchMovies = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/movies');
+        const { data } = await axios.get(`${API_BASE_URL}/api/movies`);
         setMovies(data);
       } catch (err) {
         setError('Failed to fetch movies. Ensure the backend is running.');

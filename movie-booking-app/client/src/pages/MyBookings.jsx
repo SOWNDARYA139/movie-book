@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 
 const FALLBACK_POSTER = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=600';
 
@@ -13,7 +14,7 @@ const MyBookings = () => {
   useEffect(() => {
     const fetchBookings = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/bookings/my-bookings', {
+        const { data } = await axios.get(`${API_BASE_URL}/api/bookings/my-bookings`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         setBookings(data);

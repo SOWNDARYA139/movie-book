@@ -2,6 +2,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { useContext, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 
 const BookingSummary = () => {
   const location = useLocation();
@@ -31,7 +32,7 @@ const BookingSummary = () => {
     try {
       // 1. Create Razorpay order
       const { data: orderData } = await axios.post(
-        'http://localhost:5000/api/payments/create-order',
+        `${API_BASE_URL}/api/payments/create-order`,
         { showId, seats: reservedSeats },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );
@@ -56,7 +57,7 @@ const BookingSummary = () => {
         handler: async function (response) {
           try {
             const { data: verifyData } = await axios.post(
-              'http://localhost:5000/api/payments/verify',
+              `${API_BASE_URL}/api/payments/verify`,
               {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
@@ -107,7 +108,7 @@ const BookingSummary = () => {
       }
 
       const { data: verifyData } = await axios.post(
-        'http://localhost:5000/api/payments/verify',
+        `${API_BASE_URL}/api/payments/verify`,
         {
           razorpay_order_id: pendingOrderData.orderId,
           razorpay_payment_id: `pay_mock_${Date.now()}`,
